@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patili Yuvalar | Bir Dost Edin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styleWeb.css') }}">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            🐾 Patili Yuvalar
+        </div>
+
+        <nav>
+            <a href="#anasayfa">Ana Sayfa</a>
+            <a href="#ilanlar">Sahiplendirme</a>
+            <a href="/ilan-olustur">İlan Ver</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+        </nav>
+
+        <div class="header-buttons">
+            <a href="/giris" class="login-btn">Giriş Yap</a>
+            <a href="/uye-ol" class="register-btn">Üye Ol</a>
+        </div>
+    </header>
+
+    <!-- ANA SAYFA -->
+    <section class="hero" id="anasayfa">
+
+        <div class="hero-content">
+            <span class="welcome">🐶 HER CANLI SEVGİYİ HAK EDER</span>
+
+            <h1>
+                Onlara Bir Yuva,<br>
+                Kendine Bir <span>Dost</span> Bul!
+            </h1>
+
+            <p>
+                Sevgi dolu bir yuva arayan minik dostlarımız
+                seni bekliyor. Belki de hayatının en güzel
+                dostluğuna bugün başlayacaksın.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="#ilanlar" class="main-btn">Dostunu Keşfet 🐾</a>
+                <a href="/ilan-olustur" class="second-btn">İlan Oluştur</a>
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1543466835-00a7907e9de1?w=900"
+                 alt="Sevimli köpek">
+        </div>
+
+    </section>
+
+    <!-- KATEGORİLER -->
+    <section class="categories">
+
+        <h2>Yeni Bir Dost Seni Bekliyor!</h2>
+        <p class="section-description">
+            Hangi dostumuzla tanışmak istersin?
+        </p>
+
+        <div class="category-container">
+
+            <a href="#ilanlar" class="category-card">
+                <span>🐶</span>
+                <h3>Köpekler</h3>
+            </a>
+
+            <a href="#ilanlar" class="category-card">
+                <span>🐱</span>
+                <h3>Kediler</h3>
+            </a>
+
+            <a href="#ilanlar" class="category-card">
+                <span>🐰</span>
+                <h3>Tavşanlar</h3>
+            </a>
+
+            <a href="#ilanlar" class="category-card">
+                <span>🐦</span>
+                <h3>Kuşlar</h3>
+            </a>
+
+        </div>
+
+    </section>
+
+    
+<!-- SAHİPLENDİRME İLANLARI -->
+<section class="listings" id="ilanlar">
+
+    <div class="section-heading">
+        <div>
+            <span class="small-title">YENİ YUVALARINI ARIYORLAR</span>
+            <h2>Sahiplendirme İlanları 🐾</h2>
+            <p>Birbirinden sevimli dostlarımızla tanış.</p>
+        </div>
+
+        <a href="/ilan-olustur" class="all-btn">İlan Ver +</a>
+    </div>
+
+    <div class="listing-container">
+
+        {% for ilan in ilanlar %}
+
+        <div class="animal-card">
+
+            <div class="animal-image">
+                {% if ilan.FotografYolu %}
+                    <img src="{{ ilan.FotografYolu }}" alt="{{ ilan.HayvanAdi }}">
+                {% endif %}
+
+                <span class="animal-tag">{{ ilan.TurAdi }}</span>
+            </div>
+
+            <div class="animal-info">
+                <h3>{{ ilan.HayvanAdi }}</h3>
+                <p>{{ ilan.HayvanCins }} • {{ ilan.Cinsiyet }}</p>
+                <p class="location">📍 {{ ilan.SehirAdi }}</p>
+
+                <p class="animal-description">
+                    {{ ilan.IlanAciklamasi }}
+                </p>
+
+                <a href="#" class="detail-btn">İlanı İncele</a>
+            </div>
+
+        </div>
+
+        {% else %}
+            <p>Henüz yayınlanmış hayvan ilanı bulunmuyor.</p>
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+    <!-- İLAN VERME ALANI -->
+    <section class="ad-section" id="ilan-ver">
+
+        <div class="ad-content">
+            <span class="small-title">ONLARA UMUT OL</span>
+            <h2>Bir Canın Hayatını Değiştirebilirsin! 💚</h2>
+
+            <p>
+                Sahiplendirmek istediğin hayvanın bilgilerini
+                paylaşarak ona sevgi dolu bir yuva bulabilirsin.
+                Hemen bir ilan oluştur!
+            </p>
+
+            <a href="/ilan-olustur" class="main-btn">İlan Oluştur +</a>
+        </div>
+
+        <div class="ad-icon">🐾</div>
+
+    </section>
+
+    <!-- HAKKIMIZDA -->
+    <section class="about" id="hakkimizda">
+
+        <h2>Patili Yuvalar Hakkında 💚</h2>
+
+        <p>
+            Patili Yuvalar, yuva arayan hayvanlarla onlara
+            sevgi dolu bir yaşam sunmak isteyen insanları
+            buluşturmak amacıyla oluşturulmuş bir sahiplendirme
+            platformudur. Amacımız her canlının güvenli ve
+            mutlu bir yuvaya kavuşmasına yardımcı olmaktır.
+        </p>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logo">🐾 Patili Yuvalar</div>
+        <p>Her pati sevgi dolu bir yuvayı hak eder. 💚</p>
+        <p class="copyright">
+            © 2026 Patili Yuvalar | Tüm Hakları Saklıdır.
+        </p>
+    </footer>
+
+</body>
+</html>

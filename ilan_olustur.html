@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patili Yuvalar | Bir Dost Edin</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styleWeb.css') }}">
+    </head>
+    <bod>
+        <!-- İLAN FORMU -->
+    <section class="form-section" id="ilan-formu">
+
+        <div class="form-heading">
+            <span class="small-title">YENİ BİR İLAN</span>
+            <h2>Sahiplendirme İlanı Oluştur</h2>
+            <p>Minik dostunun bilgilerini doldurarak ilanını oluşturabilirsin.</p>
+        </div>
+
+        <form class="site-form" action="#" method="post"
+              enctype="multipart/form-data">
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Hayvan Adı</label>
+                    <input type="text" name="HayvanAdi"
+                           placeholder="Hayvanın adı" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Hayvan Türü</label>
+                    <select name="TurID" required>
+                        <option value="">Tür Seçiniz</option>
+                        <option value="1">Kedi</option>
+                        <option value="2">Köpek</option>
+                        <option value="3">Kuş</option>
+                        <option value="4">Tavşan</option>
+                        <option value="5">Diğer</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Yaş</label>
+                    <input type="text" name="Yas"
+                           placeholder="Örn: 2 aylık">
+                </div>
+
+                <div class="form-group">
+                    <label>Cinsiyet</label>
+                    <select name="Cinsiyet">
+                        <option value="">Seçiniz</option>
+                        <option value="Dişi">Dişi</option>
+                        <option value="Erkek">Erkek</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Şehir</label>
+                <input type="text" name="Sehir"
+                       placeholder="Bulunduğu şehir">
+            </div>
+
+            <div class="form-group">
+                <label>Hayvan Hakkında Açıklama</label>
+                <textarea name="Aciklama"
+                          placeholder="Minik dostunu tanıt..."
+                          rows="5" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label>Hayvan Fotoğrafı</label>
+                <input type="file" name="Fotograf"
+                       accept="image/*">
+            </div>
+
+            <button type="submit" class="submit-btn">
+                İlanımı Yayınla 🐾
+            </button>
+
+        </form>
+
+    </section>
+    </bod>
+</html>

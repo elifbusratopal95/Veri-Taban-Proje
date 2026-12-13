@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patili Yuvalar | Bir Dost Edin</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styleWeb.css') }}">
+    </head>
+    <body>
+            <section>
+        <div class="account-box" id="kayit">
+            <span class="account-icon">💚</span>
+            <h2>Aramıza Katıl!</h2>
+            <p>Hemen üye ol ve sahiplendirme dünyasına katıl.</p>
+
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label>Ad Soyad</label>
+                    <input type="text" name="AdSoyad"
+                           placeholder="Adınız ve soyadınız" required>
+                </div>
+
+                <div class="form-group">
+                    <label>E-posta</label>
+                    <input type="email" name="Eposta"
+                           placeholder="E-posta adresiniz" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Telefon</label>
+                    <input type="tel" name="Telefon"
+                           placeholder="Telefon numaranız">
+                </div>
+
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" name="Sifre"
+                           placeholder="Şifre oluşturun" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Üye Ol 🐾
+                </button>
+            </form>
+        </div>
+
+    </section>
+    </body>
+</html>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Patili Yuvalar | Bir Dost Edin</title>
+        <link rel="stylesheet" href="{{ url_for('static', filename='styleWeb.css') }}">
+    </head>
+    <body>
+            <!-- GİRİŞ VE KAYIT -->
+    <section class="account-section" id="giris">
+
+        <div class="account-box">
+            <span class="account-icon">🐾</span>
+            <h2>Tekrar Hoş Geldin!</h2>
+            <p>Hesabına giriş yap ve dostlarımızla tanış.</p>
+
+            <form action="#" method="post">
+                <div class="form-group">
+                    <label>E-posta</label>
+                    <input type="email" name="Eposta"
+                           placeholder="E-posta adresin" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Şifre</label>
+                    <input type="password" name="Sifre"
+                           placeholder="Şifren" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Giriş Yap
+                </button>
+            </form>
+
+            <p class="account-link">
+                Henüz hesabın yok mu?
+                <a href="uye_ol.html">Üye Ol</a>
+            </p>
+        </div>
+    </section>    
+    </body>
+</html>
