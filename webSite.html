@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -93,7 +92,6 @@
 
     </section>
 
-    
 <!-- SAHİPLENDİRME İLANLARI -->
 <section class="listings" id="ilanlar">
 
@@ -115,7 +113,8 @@
 
             <div class="animal-image">
                 {% if ilan.FotografYolu %}
-                    <img src="{{ ilan.FotografYolu }}" alt="{{ ilan.HayvanAdi }}">
+                    <img src="{{ url_for('static', filename=ilan.FotografYolu) }}"
+                         alt="{{ ilan.HayvanAdi }}">
                 {% endif %}
 
                 <span class="animal-tag">{{ ilan.TurAdi }}</span>
@@ -123,7 +122,9 @@
 
             <div class="animal-info">
                 <h3>{{ ilan.HayvanAdi }}</h3>
+
                 <p>{{ ilan.HayvanCins }} • {{ ilan.Cinsiyet }}</p>
+
                 <p class="location">📍 {{ ilan.SehirAdi }}</p>
 
                 <p class="animal-description">
@@ -131,17 +132,28 @@
                 </p>
 
                 <a href="#" class="detail-btn">İlanı İncele</a>
+
+                {% if session.get("KullaniciID") %}
+
+                <form action="/ilan-sil/{{ ilan.IlanID }}" method="POST"
+                      onsubmit="return confirm('Bu ilanı kaldırmak istediğine emin misin?');">
+
+                    <button type="submit">İlanı Kaldır</button>
+
+                </form>
+
+                {% endif %}
+
             </div>
 
         </div>
 
-        {% else %}
-            <p>Henüz yayınlanmış hayvan ilanı bulunmuyor.</p>
         {% endfor %}
 
     </div>
 
 </section>
+
 
 
     <!-- İLAN VERME ALANI -->
